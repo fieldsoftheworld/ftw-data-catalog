@@ -4,7 +4,8 @@
   "stac_extensions": [
     "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
     "https://stac-extensions.github.io/datacube/v2.2.0/schema.json",
-    "https://stac-extensions.github.io/scientific/v1.0.0/schema.json"
+    "https://stac-extensions.github.io/scientific/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/render/v1.0.0/schema.json"
   ],
   "id": "predictions-zarr",
   "title": "FTW Global — Field Prediction Probabilities (Zarr)",
@@ -133,6 +134,21 @@
       "unit": "1"
     }
   },
+  "renders": {
+    "field_probability": {
+      "title": "Class probability, 0 (least likely) to 1 (most likely)",
+      "assets": [
+        "data"
+      ],
+      "rescale": [
+        [
+          0,
+          1
+        ]
+      ],
+      "resampling": "bilinear"
+    }
+  },
   "sci:citation": "Robinson, C., Muhawenayo, G., Khanal, S., Fang, Z., Corley, I., Tárano, A. M., Estes, L., Marcus, J., Jacobs, N., Kerner, H., Becker-Reshef, I., & Lavista Ferres, J. M. (2026). The first global agricultural field boundary map at 10 m resolution. arXiv:2605.11055.",
   "sci:publications": [
     {
@@ -157,6 +173,38 @@
       "roles": [
         "data",
         "cloud-optimized"
+      ],
+      "bands": [
+        {
+          "name": "variables[band=non_field_background]",
+          "description": "Background (non-field) class probability — PRUE softmax output.",
+          "data_type": "float32",
+          "nodata": "nan",
+          "statistics": {
+            "minimum": 0.0,
+            "maximum": 1.0
+          }
+        },
+        {
+          "name": "variables[band=field]",
+          "description": "Field class probability — PRUE softmax output.",
+          "data_type": "float32",
+          "nodata": "nan",
+          "statistics": {
+            "minimum": 0.0,
+            "maximum": 1.0
+          }
+        },
+        {
+          "name": "variables[band=field_boundaries]",
+          "description": "Field-boundary class probability — PRUE softmax output.",
+          "data_type": "float32",
+          "nodata": "nan",
+          "statistics": {
+            "minimum": 0.0,
+            "maximum": 1.0
+          }
+        }
       ]
     },
     "thumbnail": {

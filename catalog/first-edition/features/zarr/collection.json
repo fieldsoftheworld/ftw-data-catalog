@@ -5,7 +5,8 @@
     "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
     "https://stac-extensions.github.io/datacube/v2.2.0/schema.json",
     "https://stac-extensions.github.io/scientific/v1.0.0/schema.json",
-    "https://stac-extensions.github.io/file/v2.1.0/schema.json"
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/render/v1.0.0/schema.json"
   ],
   "id": "s2-planting-harvest-composites-zarr",
   "title": "FTW Global — Sentinel-2 Planting & Harvest Composites — Zarr mosaic (2024 & 2025)",
@@ -81,6 +82,22 @@
         "2025-12-31T23:59:59Z"
       ]
     },
+    "band": {
+      "type": "bands",
+      "description": "Season-prefixed Sentinel-2 band / valid-pixel-count layers (see the `band` coordinate array values).",
+      "values": [
+        "s2med_harvest:B02",
+        "s2med_harvest:B03",
+        "s2med_harvest:B04",
+        "s2med_harvest:B08",
+        "s2med_harvest:N_VALID_PIXELS",
+        "s2med_planting:B02",
+        "s2med_planting:B03",
+        "s2med_planting:B04",
+        "s2med_planting:B08",
+        "s2med_planting:N_VALID_PIXELS"
+      ]
+    },
     "x": {
       "type": "spatial",
       "axis": "x",
@@ -104,6 +121,34 @@
     "gsd": [
       10
     ]
+  },
+  "cube:variables": {
+    "variables": {
+      "type": "data",
+      "description": "Sentinel-2 planting/harvest median-composite layers; units differ by band (reflectance for B02/B03/B04/B08, a scene count for N_VALID_PIXELS — see cube:dimensions.band.values and the bands[] entries on the data asset).",
+      "dimensions": [
+        "time",
+        "band",
+        "y",
+        "x"
+      ],
+      "data_type": "float32"
+    }
+  },
+  "renders": {
+    "visual": {
+      "title": "Sentinel-2 reflectance display stretch (documented convention, not sampled from this store)",
+      "assets": [
+        "data"
+      ],
+      "rescale": [
+        [
+          0,
+          0.3
+        ]
+      ],
+      "resampling": "bilinear"
+    }
   },
   "sci:publications": [
     {
@@ -138,6 +183,108 @@
       "roles": [
         "data",
         "cloud-optimized"
+      ],
+      "bands": [
+        {
+          "name": "variables[band=s2med_harvest:B02]",
+          "description": "Harvest-season median composite, Sentinel-2 B02 (blue) surface reflectance.",
+          "data_type": "float32",
+          "nodata": "nan",
+          "statistics": {
+            "minimum": 0.0,
+            "maximum": 1.0
+          }
+        },
+        {
+          "name": "variables[band=s2med_harvest:B03]",
+          "description": "Harvest-season median composite, Sentinel-2 B03 (green) surface reflectance.",
+          "data_type": "float32",
+          "nodata": "nan",
+          "statistics": {
+            "minimum": 0.0,
+            "maximum": 1.0
+          }
+        },
+        {
+          "name": "variables[band=s2med_harvest:B04]",
+          "description": "Harvest-season median composite, Sentinel-2 B04 (red) surface reflectance.",
+          "data_type": "float32",
+          "nodata": "nan",
+          "statistics": {
+            "minimum": 0.0,
+            "maximum": 1.0
+          }
+        },
+        {
+          "name": "variables[band=s2med_harvest:B08]",
+          "description": "Harvest-season median composite, Sentinel-2 B08 (NIR) surface reflectance.",
+          "data_type": "float32",
+          "nodata": "nan",
+          "statistics": {
+            "minimum": 0.0,
+            "maximum": 1.0
+          }
+        },
+        {
+          "name": "variables[band=s2med_harvest:N_VALID_PIXELS]",
+          "description": "Harvest-season count of valid Sentinel-2 scenes contributing to the median composite (not a reflectance band).",
+          "data_type": "float32",
+          "nodata": "nan",
+          "statistics": {
+            "minimum": 0.0,
+            "maximum": 20.0
+          }
+        },
+        {
+          "name": "variables[band=s2med_planting:B02]",
+          "description": "Planting-season median composite, Sentinel-2 B02 (blue) surface reflectance.",
+          "data_type": "float32",
+          "nodata": "nan",
+          "statistics": {
+            "minimum": 0.0,
+            "maximum": 1.0
+          }
+        },
+        {
+          "name": "variables[band=s2med_planting:B03]",
+          "description": "Planting-season median composite, Sentinel-2 B03 (green) surface reflectance.",
+          "data_type": "float32",
+          "nodata": "nan",
+          "statistics": {
+            "minimum": 0.0,
+            "maximum": 1.0
+          }
+        },
+        {
+          "name": "variables[band=s2med_planting:B04]",
+          "description": "Planting-season median composite, Sentinel-2 B04 (red) surface reflectance.",
+          "data_type": "float32",
+          "nodata": "nan",
+          "statistics": {
+            "minimum": 0.0,
+            "maximum": 1.0
+          }
+        },
+        {
+          "name": "variables[band=s2med_planting:B08]",
+          "description": "Planting-season median composite, Sentinel-2 B08 (NIR) surface reflectance.",
+          "data_type": "float32",
+          "nodata": "nan",
+          "statistics": {
+            "minimum": 0.0,
+            "maximum": 1.0
+          }
+        },
+        {
+          "name": "variables[band=s2med_planting:N_VALID_PIXELS]",
+          "description": "Planting-season count of valid Sentinel-2 scenes contributing to the median composite (not a reflectance band).",
+          "data_type": "float32",
+          "nodata": "nan",
+          "statistics": {
+            "minimum": 0.0,
+            "maximum": 20.0
+          }
+        }
       ]
     },
     "documentation": {
